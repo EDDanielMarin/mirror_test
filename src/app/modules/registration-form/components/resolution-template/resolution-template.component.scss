@@ -1,0 +1,22 @@
+@media print {
+  body {
+    font-family: 'Times New Roman', serif;
+    font-size: 11pt;
+    margin: 4rem;
+    color: #000;
+    p {
+      text-align: justify;
+      line-height: 1.6;
+    }
+
+  }
+
+  @page {
+    size: A4;
+    margin: 4rem;
+  }
+}
+#resolution p {
+  text-align: justify;
+  line-height: 1.6;
+}

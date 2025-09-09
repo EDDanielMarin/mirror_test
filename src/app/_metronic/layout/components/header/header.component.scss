@@ -1,0 +1,26 @@
+:host {
+  margin-bottom: 100px;
+
+  // Tablet
+  @media (min-width: 600px) {
+    margin-bottom: 80px;
+  }
+
+  // Medium desktop
+  @media (min-width: 1024px) {
+    margin-bottom: 40px;
+  }
+
+  // Large desktop
+  @media (min-width: 1440px) {
+    margin-bottom: 40px;
+  }
+}
+
+.header-logo {
+  img {
+    @media (max-width: 1023px) {
+      display: none;
+    }
+  }
+}

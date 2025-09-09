@@ -1,0 +1,438 @@
+<form class="form max-w-[400px] ml-5 mr-5" novalidate="novalidate" id="kt_login_signup_form"
+	[formGroup]="registrationForm" (ngSubmit)="fireUpdate()">
+	<!--begin::Heading-->
+	<div class="text-center mb-11">
+		<!--begin::Title-->
+		<h1 class="text-gray-900 fw-bolder mb-3">{{labels.messages.title}}</h1>
+		<!--end::Title-->
+	</div>
+	<!--begin::Heading-->
+
+	<div class="row mx-5">
+		<div class="fv-row mb-5 col-lg-6">
+			<!--begin::Form group-->
+			<label class="form-label required fw-bolder text-gray-900 fs-6">{{
+				labels.identificationType.label
+				}}</label>
+			<select class="form-control bg-transparent" formControlName="identificationType"
+				[attr.disabled]="userData?.estadoWS === 'OK'"
+				[ngClass]="{'is-invalid':
+					registrationForm.controls['identificationType'].invalid &&
+					registrationForm.controls['identificationType'].touched,
+          			'is-valid': registrationForm.controls['identificationType'].valid
+        }">
+				<option *ngFor="let documentType of documentTypes" value="{{documentType.id}}">{{documentType.nombre}}
+				</option>
+			</select>
+			<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+          validation: 'required',
+          message: labels.identificationType.required,
+          control: registrationForm.controls['identificationType']
+        }"></ng-container>
+		</div>
+		<!--end::Form group-->
+
+		<!--begin::Form group-->
+		<div class="fv-row mb-5 col-lg-6">
+			<label class="form-label required fw-bolder text-gray-900 fs-6">{{labels.identification.label}}</label>
+			<div class="input-group">
+				<input class="form-control bg-transparent" type="text" name="identification"
+					[attr.disabled]="userData?.estadoWS === 'OK'" formControlName="identification"
+					autocomplete="off" [ngClass]="{'is-invalid': registrationForm.controls['identification'].invalid &&
+						registrationForm.controls['identification'].touched,
+						'is-valid': registrationForm.controls['identification'].valid
+				}" />
+				<!--begin::Form group-->
+				<button
+					type="button"
+					[disabled]="registrationForm.controls['identificationType'].invalid
+						|| registrationForm.controls['identification'].invalid
+						|| userData?.estadoWS === 'OK'"
+					class="btn btn-lg btn-light-primary me-3"
+					(click)="getInformationFromUser()"
+				>
+					<ng-container *ngIf="(isLoading$ | async) === false">
+						<span class="indicator-label">{{ labels.buttons.verifyAccount }}</span>
+					</ng-container>
+					<ng-container *ngIf="isLoading$ | async">
+						<span class="indicator-progress" [style.display]="'block'">
+							{{ labels.messages.verifyingAccount }}
+							<span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+						</span>
+					</ng-container>
+				</button>
+			<!--end::Form group-->
+			</div>
+			<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+			validation: 'required',
+			message: labels.identification.required,
+			control: registrationForm.controls['identification']
+		}"></ng-container>
+			<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+			validation: 'invalidIdentification',
+			message: labels.identification.invalidIdentification,
+			control: registrationForm.controls['identification']
+		}"></ng-container>
+			<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+			validation: 'invalidDocument',
+			message: labels.identification.invalidDocument,
+			control: registrationForm.controls['identification']
+		}"></ng-container>
+			<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+			validation: 'minlength',
+			message: labels.identification.minlength,
+			control: registrationForm.controls['identification']
+		}"></ng-container>
+			<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+			validation: 'maxlength',
+			message: labels.identification.maxlength,
+			control: registrationForm.controls['identification']
+		}"></ng-container>
+		</div>
+		<!--end::Form group-->
+	</div>
+	<div *ngIf="userData && userData.estadoWS === 'OK'">
+		<div class="row mx-5">
+			<div class="fv-row mb-5 col-lg-6">
+				<label class="form-label fw-bolder text-gray-900 fs-6 required">{{labels.name.label}}</label>
+				<input class="form-control bg-transparent" type="text" name="name"
+					formControlName="name" autocomplete="off"/>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'required',
+					message: labels.name.required,
+					control: registrationForm.controls['name']
+				}"></ng-container>
+					<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'maxlength',
+					message: labels.name.maxlength,
+					control: registrationForm.controls['name']
+				}"></ng-container>
+					<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'fullNameNotMatch',
+					message: labels.name.fullNameNotMatch,
+					control: registrationForm.controls['name']
+				}"></ng-container>
+			</div>
+			<div class="fv-row mb-5 col-lg-6">
+				<label class="form-label fw-bolder text-gray-900 fs-6 required">{{labels.lastName.label}}</label>
+				<input class="form-control bg-transparent" type="text" name="lastName"
+					formControlName="lastName" autocomplete="off"/>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'required',
+					message: labels.lastName.required,
+					control: registrationForm.controls['lastName']
+				}"></ng-container>
+					<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'maxlength',
+					message: labels.lastName.maxlength,
+					control: registrationForm.controls['lastName']
+				}"></ng-container>
+					<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'fullNameNotMatch',
+					message: labels.lastName.fullNameNotMatch,
+					control: registrationForm.controls['lastName']
+				}"></ng-container>
+			</div>
+		</div>
+		<div class="row mx-8">
+			<div class="alert alert-info">
+				<div class="alert-text font-weight-bold">
+					<p class="text-justify mb-1">El correo electrónico registrado debe ser personal y te permitirá crear la cuenta. Recuerde que <strong>el correo no podrá ser modificado ni reemplazado</strong>.</p>
+				</div>
+			</div>
+		</div>
+		<div class="row mx-5">
+			<!--begin::Form group-->
+			<div class="fv-row mb-5 col-lg-6">
+				<label class="form-label required fw-bolder text-gray-900 fs-6">{{labels.emailAddress.label}}</label>
+				<input class="form-control bg-transparent" type="email" name="emailAddress" formControlName="emailAddress"
+					(change)="duplicatedEmail(false)"
+					autocomplete="off" [ngClass]="{
+				'is-invalid': registrationForm.controls['emailAddress'].invalid &&
+					registrationForm.controls['emailAddress'].touched,
+				'is-valid': registrationForm.controls['emailAddress'].valid
+			  }" />
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'required',
+				message: labels.emailAddress.required,
+				control: registrationForm.controls['emailAddress']
+			}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'maxlength',
+				message: labels.emailAddress.maxlength,
+				control: registrationForm.controls['emailAddress']
+			}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'pattern',
+				message: labels.emailAddress.pattern,
+				control: registrationForm.controls['emailAddress']
+			}"></ng-container>
+			<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'duplicatedEmail',
+				message: labels.emailAddress.duplicatedEmail,
+				control: registrationForm.controls['emailAddress']
+			}"></ng-container>
+			</div>
+			<!--end::Form group-->
+
+			<!--begin::Form group-->
+			<div class="fv-row mb-5 col-lg-6">
+				<label class="form-label required fw-bolder text-gray-900 fs-6">{{labels.confirmEmailAddress.label}}</label>
+				<input class="form-control bg-transparent" type="email" name="confirmEmailAddress"
+					formControlName="confirmEmailAddress" [ngClass]="{
+				'is-invalid': registrationForm.controls['confirmEmailAddress'].invalid &&
+					registrationForm.controls['confirmEmailAddress'].touched,
+				'is-valid': registrationForm.controls['confirmEmailAddress'].valid
+			  }" />
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'required',
+				message: labels.confirmEmailAddress.required,
+				control: registrationForm.controls['confirmEmailAddress']
+			}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'notMatch',
+				message: labels.confirmEmailAddress.emailAddressMismatch,
+				control: registrationForm.controls['confirmEmailAddress']
+			}"></ng-container>
+			</div>
+			<!--end::Form group-->
+		</div>
+		<div class="row mx-8">
+			<div class="alert alert-info">
+				<div class="alert-text font-weight-bold">
+					<p class="text-justify mb-1">La contraseña deberá tener mínimo 6 y máximo 12 caracteres alfanuméricos. Se admiten los caracteres especiales ! &#64; # $ %. Deberá iniciar con una letra. Puede utilizar una combinación de mayúsculas y minúsculas.</p>
+				</div>
+			</div>
+		</div>
+		<div class="row mx-5">
+			<!--begin::Form group-->
+			<div class="fv-row mb-5 col-lg-6">
+				<label class="form-label required fw-bolder text-gray-900 fs-6">{{labels.password.label}}</label>
+				<div class="position-relative">
+					<input [type]="showPassword.password ? 'text' : 'password'" class="form-control bg-transparent"
+						formControlName="password" [ngClass]="{
+						'is-invalid': registrationForm.controls['password'].invalid &&
+							registrationForm.controls['password'].touched,
+						'is-valid': registrationForm.controls['password'].valid
+					}" />
+					<i class="fas" [ngClass]="showPassword.password ? 'fa-eye-slash' : 'fa-eye'"
+						(click)="togglePassword('password')"></i>
+				</div>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'required',
+				message: labels.password.required,
+				control: registrationForm.controls['password']
+			}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'minlength',
+				message: labels.password.minlength,
+				control: registrationForm.controls['password']
+			}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'maxlength',
+				message: labels.password.maxlength,
+				control: registrationForm.controls['password']
+			}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'pattern',
+				message: labels.password.pattern,
+				control: registrationForm.controls['password']
+			}"></ng-container>
+			</div>
+			<!--end::Form group-->
+
+			<!--begin::Form group-->
+			<div class="fv-row mb-5 col-lg-6">
+				<label class="form-label required fw-bolder text-gray-900 fs-6">{{labels.confirmPassword.label}}</label>
+				<div class="position-relative">
+					<input [type]="showPassword.confirmPassword ? 'text' : 'password'" class="form-control bg-transparent"
+						formControlName="confirmPassword" [ngClass]="{
+						'is-invalid': registrationForm.controls['confirmPassword'].invalid &&
+							registrationForm.controls['confirmPassword'].touched,
+						'is-valid': registrationForm.controls['confirmPassword'].valid
+					}" />
+					<i class="fas" [ngClass]="showPassword.confirmPassword ? 'fa-eye-slash' : 'fa-eye'"
+						(click)="togglePassword('confirmPassword')"></i>
+				</div>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'required',
+				message: labels.confirmPassword.required,
+				control: registrationForm.controls['confirmPassword']
+			}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+				validation: 'notMatch',
+				message: labels.confirmPassword.passwordMismatch,
+				control: registrationForm.controls['confirmPassword']
+			}"></ng-container>
+			</div>
+			<!--end::Form group-->
+		</div>
+
+		<div class="row mx-5">
+			<!--begin::Form group-->
+			<div class="fv-row mb-5 col-lg-6">
+				<label class="form-label required fw-bolder text-gray-900 fs-6">{{labels.pin.label}}</label>
+				<div class="position-relative">
+					<input [type]="showPassword.pin ? 'text' : 'password'" class="form-control bg-transparent"
+						formControlName="pin" (change)="invalidPin(false)"  [ngClass]="{
+							'is-invalid': registrationForm.controls['pin'].invalid &&
+								registrationForm.controls['pin'].touched,
+							'is-valid': registrationForm.controls['pin'].valid
+						}" />
+					<i class="fas" [ngClass]="showPassword.pin ? 'fa-eye-slash' : 'fa-eye'"
+						(click)="togglePassword('pin')"></i>
+				</div>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'required',
+					message: labels.pin.required,
+					control: registrationForm.controls['pin']
+				}"></ng-container>
+				<ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+					validation: 'invalidPin',
+					message: labels.pin.invalidPin,
+					control: registrationForm.controls['pin']
+				}"></ng-container>
+			</div>
+			<!--end::Form group-->
+			<!--begin::Form group-->
+			<div class="fv-row col-lg-6 mt-8 mb-5">
+				<button
+					type="button"
+					class="btn btn-lg btn-light-primary"
+					[disabled]="registrationForm.controls['confirmPassword'].invalid
+					|| registrationForm.controls['confirmEmailAddress'].invalid"
+					(click)="createPin()"
+				>
+					<ng-container *ngIf="(isLoading$ | async) === false">
+						<span class="indicator-label">{{ labels.buttons.getPin }}</span>
+					</ng-container>
+					<ng-container *ngIf="isLoading$ | async">
+						<span class="indicator-progress" [style.display]="'block'">
+							{{ labels.buttons.gettingPin }}
+							<span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+						</span>
+					</ng-container>
+				</button>
+			</div>
+			<!--end::Form group-->
+		</div>
+
+		<!--begin::Form group-->
+		<div class="text-gray-500 text-center fw-semibold fs-6 mb-5 mt-3">
+			<div class="fv-row mb-5 ml-1">
+				<label class="form-check form-check-inline">
+					<input type="checkbox" formControlName="agree" name="agree"
+						class="form-check-input" />
+          <a (click)="showTerms()">
+					<span for="kt_login_toc_agree required" class="form-check-label fw-semibold text-gray-700 fs-base ms-1">
+						{{labels.messages.agreeTerms}}<span
+            class="ms-1 link-primary">{{labels.messages.term}}.</span>
+					</span>
+          </a>
+				</label>
+			</div>
+		</div>
+		<!--end::Form group-->
+
+		<!--begin::Form group-->
+		<div class="row mb-5 mx-5">
+			<div class="col-lg-6 d-flex justify-content-center">
+				<button type="button" class="btn btn-secondary" (click)="clearForm('')">
+					Limpiar
+				</button>
+			</div>
+			<div class="col-lg-6 d-flex justify-content-center">
+				<button type="submit" [disabled]="registrationForm.invalid" class="btn btn-primary talign-right">
+					<ng-container *ngIf="(isLoading$ | async) === false">
+						<span class="indicator-label">{{ labels.buttons.createAccount }}</span>
+					</ng-container>
+					<ng-container *ngIf="isLoading$ | async">
+						<span class="indicator-progress" [style.display]="'block'">
+							{{ labels.messages.creatingAccount }}
+							<span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+						</span>
+					</ng-container>
+				</button>
+			</div>
+		</div>
+		<!--end::Form group-->
+	</div>
+	<ng-container *ngIf="userData && userData?.estadoWS !== 'OK'">
+		<div class="alert alert-danger mx-5">
+			<div class="alert-text font-weight-bold">
+				<ul>
+					<li *ngIf="accountUser?.blockedByCne">
+						Usted no se encuentra habilitado para realizar un trámite público. Realice las gestiones correspondientes con el Consejo Nacional Electoral.
+					</li>
+					<li *ngIf="accountUser?.blockedByMineduc">
+						Usted no cuenta con registro de título de bachiller, realice las gestiones correspondientes en el Ministerio de Educación.
+					</li>
+					<li *ngIf="accountUser?.blockedByIntern">
+						Usted consta como becario incumplido, no puede continuar con el presente proceso de beca.
+					</li>
+					<li *ngIf="accountUser?.blockedByBeneficiary">
+						Usted consta como beneficiario incumplido de crédito educativo, no puede continuar con el presente proceso de beca.
+					</li>
+					<li *ngIf="accountUser?.blockedByAge">
+						Usted no es mayor de edad según el Registro Civil.
+					</li>
+          <li *ngIf="accountUser?.blockedByGender">
+            El género registrado en el Registro Civil no es válido para este proceso.
+          </li>
+          <li *ngIf="accountUser?.blockedByNationality">
+            Usted no es ecuatoriano según el Registro Civil.
+          </li>
+          <li *ngIf="accountUser?.blockedByAgeRange">
+            Usted no se encuentra dentro del rango de edad permitido para este proceso.
+          </li>
+				</ul>
+			</div>
+		</div>
+	</ng-container>
+
+	<!--begin::Sign up-->
+	<div class="text-gray-500 text-center fw-semibold fs-6 mb-20">
+		{{ labels.messages.haveAccount }}
+
+		<a [routerLink]="routes.auth.login.path" class="link-primary fw-semibold">
+			{{ labels.messages.logIn }}
+		</a>
+	</div>
+	<!--end::Sign up-->
+</form>
+
+<app-agreements
+  *ngIf="user && modalTerms"
+  [user]="user"
+  [content]="currentProgramTerms"
+  [onCloseCallback]="acceptTermsCallback"
+  [labelCheckbox]="labelCheckbox"
+  [modalTitle]="modalTitle"
+  [program]="getCurrentProgram"
+></app-agreements>
+
+
+<ng-template #formError let-control="control" let-message="message" let-validation="validation">
+	<ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+		<div class="fv-plugins-message-container">
+			<div class="fv-help-block">
+				<span role="alert">
+					{{ message }}
+				</span>
+			</div>
+		</div>
+	</ng-container>
+</ng-template>
+
+<swal [swalOptions]="messageOptions" #confirmationAlert
+      [title]="labels.confirmationMessage"
+      [text]="labels.confirmationDescription"
+      [icon]="'warning'"
+      [showCancelButton]="true"
+      [focusCancel]="true"
+      (confirm)="submit()"
+      [customClass]="{confirmButton: 'btn btn-lg btn-light-primary', cancelButton: 'btn btn-active btn-outline'}"
+      [confirmButtonText]="labels.confirm"
+      [cancelButtonText]="labels.cancel">
+  >
+</swal>

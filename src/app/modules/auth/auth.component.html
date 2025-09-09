@@ -1,0 +1,38 @@
+<div class="d-flex flex-column flex-center text-center form-top-padding">
+  <img src="./assets/media/logos/ecuador_withe.png" alt="logo" class="header-logo logo-default h-25px mb-2" />
+</div>
+<div class="d-flex flex-column flex-lg-row flex-column-fluid">
+
+  <!--begin::Body-->
+  <div class="auth-form-container mx-auto order-2 order-lg-1">
+    <!--begin::Form-->
+    <div class="d-flex flex-center flex-column flex-lg-row-fluid">
+      <!--begin::Wrapper-->
+      <div class="<?php echo $params['wrapperClass']?>">
+        <div class="auth-content card w-100 mx-auto">
+          <div class="card-body">
+            @if (unavailableProgram) {
+              <img [src]="getImageNotAvailable()" alt="logo" />
+            } @else if(!loading) {
+              <router-outlet></router-outlet>
+            }
+          </div>
+        </div>
+      </div>
+      <!--end::Wrapper-->
+    </div>
+    <!--end::Form-->
+
+    <!--begin::Footer-->
+    <div class="d-flex flex-center flex-wrap p-10">
+      <!--begin::Links-->
+      <div class="d-flex fw-semibold text-primary fs-base">
+        <span>2025 {{labels.messages.copyright}}</span>
+      </div>
+      <!--end::Links-->
+    </div>
+    <!--end::Footer-->
+  </div>
+  <!--end::Body-->
+
+</div>

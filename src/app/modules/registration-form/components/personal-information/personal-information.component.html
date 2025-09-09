@@ -1,0 +1,48 @@
+<form [formGroup]="form" class="container">
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="identification" class="form-label">{{ labels.identificationType.label }}</label>
+      <input id="identification" formControlName="identification" type="text" class="form-control" />
+    </div>
+    <div class="col-md-6">
+      <label for="lastName" class="form-label">{{ labels.lastName.label }}</label>
+      <input id="lastName" formControlName="lastName" type="text" class="form-control" />
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="firstName" class="form-label">{{ labels.name.label }}</label>
+      <input id="firstName" formControlName="firstName" type="text" class="form-control" />
+    </div>
+    <div class="col-md-6">
+      <label for="nationality" class="form-label">{{ labels.nationality.label }}</label>
+      <input id="nationality" formControlName="nationality" type="text" class="form-control" />
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="dateOfBirth" class="form-label">{{ labels.birthday.label }}</label>
+      <input id="dateOfBirth" formControlName="dateOfBirth" type="date" class="form-control" />
+    </div>
+    <div class="col-md-6">
+      <label for="maritalStatus" class="form-label">{{ labels.maritalStatus.label }}</label>
+      <input id="maritalStatus" formControlName="maritalStatus" type="text" class="form-control" />
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="gender" class="form-label">{{ labels.gender.label }}</label>
+      <input id="gender" formControlName="gender" type="text" class="form-control" />
+    </div>
+    <div class="col-md-6">
+      <label for="genderIdentity" class="form-label required">{{ labels.genderIdentity.label }}</label>
+      <select id="genderIdentity" formControlName="genderIdentity" class="form-control" [ngClass]="{'is-invalid': form.get('genderIdentity')?.invalid && form.get('genderIdentity')?.touched}">
+        <option value="" selected>{{ labels.genderIdentity.default }}</option>
+        <option *ngFor="let option of genderIdentityOptions" [value]="option.id">{{ option.name | uppercase }}</option>
+      </select>
+      <div *ngIf="form.get('genderIdentity')?.invalid && form.get('genderIdentity')?.touched" class="invalid-feedback">
+        {{labels.genderIdentity.required}}
+      </div>
+    </div>
+  </div>
+</form>

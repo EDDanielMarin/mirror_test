@@ -1,0 +1,47 @@
+<ng-container *ngIf="user">
+  <div class="menu-item px-3">
+    <div class="menu-content d-flex align-items-center px-3">
+      <div class="d-flex flex-column">
+        <div class="fw-bolder d-flex align-items-center fs-5">
+          {{ user.name }} {{ user.lastName }}
+        </div>
+        <a class="fw-bold text-muted text-hover-primary fs-7">
+          Usuario
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="separator my-2"></div>
+
+  <ng-container *ngIf="profiles && profiles.length > 1">
+    <div class="menu-item px-5"
+      data-kt-menu-trigger="hover"
+      data-kt-menu-placement="left-start"
+      data-kt-menu-flip="bottom"
+    >
+      <a class="menu-link px-5 cursor-pointer">
+        <span class="menu-title">{{labels.profile}}</span>
+        <span class="menu-arrow"></span>
+      </a>
+      <div class="menu-sub menu-sub-dropdown w-175px py-4">
+        <div class="menu-item px-3" *ngFor="let profile of profiles">
+          <a
+            class="menu-link px-5 cursor-pointer"
+            placement="top-start"
+            ngbTooltip="{{(selectedProfile$ | async) !== MENU_VALUES[profile.name] ? labels.messages.selectProfile : ''}}"
+            (click)="setMenu(profile)"
+            [ngClass]="{'active': (selectedProfile$ | async) === MENU_VALUES[profile.name]}"
+          >
+            {{MENU_VALUES[profile.name]}}
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="separator my-2"></div>
+  </ng-container>
+
+  <div class="menu-item px-5">
+    <a (click)="logout()" class="menu-link px-5 cursor-pointer"> {{labels.options.logout}} </a>
+  </div>
+</ng-container>

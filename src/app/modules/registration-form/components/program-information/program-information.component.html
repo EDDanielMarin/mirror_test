@@ -1,0 +1,83 @@
+<form [formGroup]="form">
+  <div class="container custom-width-responsive mx-auto">
+    <div class="row mb-3">
+      <div class="col form-group">
+        <label for="institution" class="form-label required">{{ labels.institution.label }}</label>
+        <select id="institution" formControlName="institution" class="form-control"
+                [ngClass]="{'is-invalid': form.get('institution')?.invalid && form.get('institution')?.touched}">
+          <option selected *ngFor="let option of institutionOptions" [value]="option.id">{{ option.name }}</option>
+        </select>
+        <div *ngIf="form.get('institution')?.invalid && form.get('institution')?.touched" class="text-danger">
+          {{ labels.institution.required }}
+        </div>
+      </div>
+    </div>
+    @if (zoneOptions.length > 0) {
+      <div class="row">
+        <div class="col form-group">
+          <label for="zone" class="form-label required">{{ labels.zone.label }}</label>
+          <select id="zone" formControlName="zone" class="form-control"
+                  [ngClass]="{'is-invalid': form.get('zone')?.invalid && form.get('zone')?.touched}">
+            <option selected disabled>{{ labels.zone.default }}</option>
+            <option *ngFor="let option of zoneOptions" [value]="option.id">{{ option.name }}</option>
+          </select>
+          <div *ngIf="form.get('zone')?.invalid && form.get('zone')?.touched" class="text-danger">
+            <span>{{ labels.zone.required }}</span>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="row mb-3">
+      <div class="col form-group">
+        <label for="certification" class="form-label required">{{ labels.certification.label }}</label>
+        <input id="certification" formControlName="certification" type="text" class="form-control"/>
+        <div *ngIf="form.get('certification')?.invalid && form.get('certification')?.touched" class="text-danger">
+          {{ labels.certification.required }}
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col form-group">
+        <label for="experience" class="form-label required">{{ labels.experience.label }}</label>
+        <select id="experience" formControlName="experience" class="form-control"
+                [ngClass]="{'is-invalid': form.get('experience')?.invalid && form.get('experience')?.touched}">
+          <option selected [value]="'basico'">{{ 'Básico' }}</option>
+          <option selected [value]="'intermedio'">{{ 'Intermedio' }}</option>
+          <option selected [value]="'avanzado'">{{ 'Avanzado' }}</option>
+        </select>
+        <div *ngIf="form.get('institution')?.invalid && form.get('institution')?.touched" class="text-danger">
+          {{ labels.institution.required }}
+        </div>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col form-group">
+        <label for="hasOrganization" class="form-label required">{{ labels.hasOrganization.label }}</label>
+        <br>
+        <div>
+          <input class="form-check-input mx-2" id="hasOrganization" formControlName="hasOrganization" type="radio" [value]="true"/>
+          <label for="hasOrganization" class="form-label">SI</label>
+        </div>
+        <div>
+          <input class="form-check-input mx-2" id="hasOrganization" formControlName="hasOrganization" type="radio" [value]="false"/>
+          <label for="hasOrganization" class="form-label">NO</label>
+        </div>
+      </div>
+    </div>
+    @if (form.get('hasOrganization')?.value) {
+
+      <div class="row mb-3">
+        <div class="col form-group">
+          <label for="organization" class="form-label required">{{ labels.organization.label }}</label>
+          <input id="organization" formControlName="organization" type="text" class="form-control"
+                 [placeholder]="labels.organization.default"/>
+          <div *ngIf="form.get('organization')?.invalid && form.get('organization')?.touched" class="text-danger">
+            {{ labels.organization.required }}
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</form>

@@ -1,0 +1,32 @@
+.last-step {
+  margin-top: -100px;
+}
+label {
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+input {
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.logo-img {
+  width: 105px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.text-justify {
+  text-align: justify !important;
+}
+
+.custom-width-responsive {
+  width: 100%;
+
+  @media (min-width: 768px) {
+    width: 500px;
+    text-align: center;
+    justify-content: center;
+  }
+}

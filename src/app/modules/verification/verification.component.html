@@ -1,0 +1,96 @@
+<div class="card col-md-6 col-lg-6 col-xl-6 col-xs-10 col-sm-11 mx-auto">
+  <div class="card-header">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold">{{ labels.title }}</h5>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-border-0">
+      <div class="card-body">
+        <form [formGroup]="queryForm" (ngSubmit)="getStatus()">
+          <ng-container *ngIf="!inscription">
+            <div class="mb-5">
+              <label for="identification" class="form-label">Cédula del Aspirante</label>
+              <input type="text" id="identification" class="form-control" formControlName="identification"
+                     placeholder="Ingrese la cédula" required (input)="onIdentificationChange()">
+              <div
+                *ngIf="queryForm.get('identification') && queryForm.get('identification')?.invalid && queryForm.get('identification')?.touched"
+                class="text-danger">
+                Cédula es requerida y debe tener entre 6 y 20 caracteres.
+              </div>
+            </div>
+            <div class="d-flex justify-content-center">
+              <button type="submit" class="btn btn-primary" [disabled]="queryForm.invalid || isLoading">
+                <ng-container *ngIf="isLoading">
+                <span class="indicator-progress" [style.display]="'block'">
+                  Por favor espere...
+                  <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                </span>
+                </ng-container>
+                <ng-container *ngIf="!isLoading">
+                  <i class="bi bi-search"></i>
+                  <span class="indicator-label">
+                    Obtener Inscripción
+                </span>
+                </ng-container>
+              </button>
+            </div>
+          </ng-container>
+          <div *ngIf="noResults" class="alert alert-info text-center mt-3" role="alert">
+            No se han encontrado resultados de la búsqueda.
+          </div>
+          <ng-container *ngIf="inscription && !noResults">
+            <div class="alert alert-primary text-center custom-width-responsive mx-auto" role="alert">
+              <div class="text-center mb-5">
+                <i class="text-primary bi bi-check-circle mb-5" style="font-size: 3rem;"></i><br>
+              </div>
+              <div class="justify-content-center w-100 mt-5">
+                <strong class="col-12 text-center">Nombres</strong>
+                <div class="col-sm-12 text-center">
+                  <p class="text-center text-primary">{{inscription.scholarName}}</p>
+                </div>
+              </div>
+              <div class="justify-content-center w-100 mt-1">
+                <strong class="col-12 text-center">Identificación</strong>
+                <div class="col-sm-12 text-center">
+                  <p class="text-center text-primary">{{inscription.scholarIdentification}}</p>
+                </div>
+              </div>
+              <div class="justify-content-center w-100 mt-1">
+                <strong class="col-12 text-center">Cooperante</strong>
+                <div class="col-sm-12 text-center">
+                  <p class="text-center text-primary">{{inscription.nameBidder}}</p>
+                </div>
+              </div>
+              <div class="justify-content-center w-100 mt-1">
+                <strong class="col-12 text-center">Coordinación zonal</strong>
+                <div class="col-sm-12 text-center">
+                  <p class="text-center text-primary">{{inscription.coordinationZonal}}</p>
+                </div>
+              </div>
+            </div>
+            <div class="row justify-content-center">
+              <button
+                type="button"
+                class="btn btn-light-primary me-3 mt-3 col-sm-12 col-xs-12 col-md-4"
+                (click)="printContract()"
+              >
+                <i class="bi bi-printer fs-3 ms-2"></i>
+                <span>{{ labels.print }}</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary mt-3 col-sm-12 mt-3 col-xs-12 col-md-4"
+                (click)="newInscription()"
+              >
+                <i class="bi bi-back fs-3 ms-2"></i>
+                <span>{{ labels.newQuery }}</span>
+              </button>
+            </div>
+            <app-contract-template #templateComponent [inscription]="inscription" [user]="user"></app-contract-template>
+          </ng-container>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

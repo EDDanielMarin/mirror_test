@@ -1,0 +1,66 @@
+<div class="card-border-0 last-step">
+  <div class="card-body">
+    <div class="alert alert-success text-center custom-width-responsive mx-auto mb-2" role="alert">
+      <div class="text-center mb-5">
+        <i class="text-success bi bi-check-circle mb-5" style="font-size: 3rem;"></i><br>
+      </div>
+      <span class="m-1" [innerHTML]="labels.description"></span>
+      <b>"{{ currentProgram.name }}"</b>
+<!--      <div class="justify-content-center w-100 mt-5">-->
+<!--        <strong class="col-12 text-center">{{requireCooperation ? labels.cooperatorRequired : labels.cooperator}}</strong>-->
+<!--        <div class="col-sm-12 text-center">-->
+<!--          <p class="text-center text-success">{{inscription.inscriptionInformation.cooperatorName}}</p>-->
+<!--        </div>-->
+<!--      </div>-->
+
+      @if (inscription.inscriptionInformation.coordinationZonal && requireCooperation) {
+        <div class="justify-content-center w-100 mt-5">
+          <strong class="text-center">{{labels.address}}</strong>
+          <div class="text-center">
+            <p class="text-center">{{inscription.inscriptionInformation.coordinationZonal}},
+              dirección {{inscription.inscriptionInformation.addressZonalCoordination}}</p>
+          </div>
+        </div>
+      }
+
+      <div class="justify-content-center w-100 mt-5" *ngIf="attentionPoints && attentionPoints.length > 0">
+        <strong class="text-center">{{labels.attentionPoint}}</strong>
+        <div class="text-center">
+          <ul class="w-100 mt-5">
+            <li *ngFor="let attentionPoint of attentionPoints" class="my-2 text-justify">{{attentionPoint}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="text-gray-500 text-center fw-semibold fs-6 mt-5">
+      <div class="fv-row mb-5 ml-1">
+        <label class="form-check form-check-inline">
+          <input type="checkbox" name="agree"
+                 [(ngModel)]="termsAccepted"
+                 [disabled]="termsAccepted"
+                 class="form-check-input" />
+          <a (click)="showTerms()">
+					<span class="form-check-label fw-semibold text-gray-700 fs-base ms-1">
+						{{labels.messages.agreeTerms}}<span
+            class="ms-1 link-primary">{{labels.messages.term}}.</span>
+					</span>
+          </a>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-resolution-template  #printSection [inscription]="inscription"></app-resolution-template>
+
+@if (user && modalTerms ) {
+  <app-agreements
+    [user]="user"
+    [content]="currentProgramTerms"
+    [onCloseCallback]="acceptTermsCallback"
+    [labelCheckbox]="labelCheckbox"
+    [modalTitle]="modalTitle"
+    [program]="currentProgram"
+  ></app-agreements>
+}
+

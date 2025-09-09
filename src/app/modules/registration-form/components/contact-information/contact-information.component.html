@@ -1,0 +1,184 @@
+<form [formGroup]="form" class="container">
+  <div class="card-border-0">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold">LUGAR DE RESIDENCIA</h5>
+    </div>
+
+    <div class="card-body row">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="country" class="form-label required">{{ labels.country.label }}</label>
+          <input id="country" formControlName="country" type="text" class="form-control"
+                 [ngClass]="{'is-invalid': form.get('country')?.invalid && form.get('country')?.touched}"/>
+          <div *ngIf="form.get('country')?.invalid && form.get('country')?.touched" class="text-danger">
+            <span>{{ labels.country.required }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="province" class="form-label required">{{ labels.province.label }}</label>
+          <select id="province" formControlName="province" class="form-control"
+                  [ngClass]="{'is-invalid': form.get('province')?.invalid && form.get('province')?.touched}">
+            <option value="" disabled selected>{{ labels.province.default }}</option>
+            <option *ngFor="let option of provinceOptions" [value]="option.id">{{ option.name }}</option>
+          </select>
+          <div *ngIf="form.get('province')?.invalid && form.get('province')?.touched" class="text-danger">
+            <span>{{ labels.province.required }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="city" class="form-label required">{{ labels.city.label }}</label>
+          <select id="city" formControlName="city" class="form-control"
+                  [ngClass]="{'is-invalid': form.get('city')?.invalid && form.get('city')?.touched}">
+            <option value="" disabled selected>{{ labels.city.default }}</option>
+            <option *ngFor="let option of cityOptions" [value]="option.id">{{ option.name }}</option>
+          </select>
+          <div *ngIf="form.get('city')?.invalid && form.get('city')?.touched" class="text-danger">
+            <span>{{ labels.city.required }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="town" class="form-label required">{{ labels.town.label }}</label>
+          <select id="town" formControlName="town" class="form-control"
+                  [ngClass]="{'is-invalid': form.get('town')?.invalid && form.get('town')?.touched}">
+            <option value="" disabled selected>{{ labels.town.default }}</option>
+            <option *ngFor="let option of townOptions" [value]="option.id">{{ option.name }}</option>
+          </select>
+          <div *ngIf="form.get('town')?.invalid && form.get('town')?.touched" class="text-danger">
+            <span>{{ labels.town.required }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="neighborhood" class="form-label required">{{ labels.neighborhood.label }} </label>
+          <input id="neighborhood" formControlName="neighborhood" type="text" class="form-control"
+                 [ngClass]="{'is-invalid': form.get('neighborhood')?.invalid && form.get('neighborhood')?.touched}"/>
+          <div *ngIf="form.get('neighborhood')?.invalid && form.get('neighborhood')?.touched" class="text-danger">
+            <span *ngIf="form.get('neighborhood')?.errors?.maxlength">{{ labels.neighborhood.maxlength }}</span>
+            <span *ngIf="form.get('neighborhood')?.errors?.required">{{ labels.neighborhood.required }}</span>
+            <span *ngIf="form.get('neighborhood')?.errors?.pattern">{{ labels.neighborhood.pattern }}</span>
+
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="mainStreet" class="form-label required">{{ labels.mainStreet.label }}</label>
+          <input id="mainStreet" formControlName="mainStreet" type="text" class="form-control"
+                 [ngClass]="{'is-invalid': form.get('mainStreet')?.invalid && form.get('mainStreet')?.touched}"/>
+          <div *ngIf="form.get('mainStreet')?.invalid && form.get('mainStreet')?.touched" class="text-danger">
+            <span *ngIf="form.get('mainStreet')?.errors?.maxlength">{{ labels.mainStreet.maxlength }}</span>
+            <span *ngIf="form.get('mainStreet')?.errors?.required">{{ labels.mainStreet.required }}</span>
+            <span *ngIf="form.get('mainStreet')?.errors?.pattern">{{ labels.mainStreet.pattern }}</span>
+
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="secondaryStreet" class="form-label required">{{ labels.secondaryStreet.label }}</label>
+          <input id="secondaryStreet" formControlName="secondaryStreet" type="text" class="form-control"
+                 [ngClass]="{'is-invalid': form.get('secondaryStreet')?.invalid && form.get('secondaryStreet')?.touched}"/>
+          <div *ngIf="form.get('secondaryStreet')?.invalid && form.get('secondaryStreet')?.touched"
+               class="text-danger">
+            <span *ngIf="form.get('secondaryStreet')?.errors?.maxlength">{{ labels.secondaryStreet.maxlength }}</span>
+            <span *ngIf="form.get('secondaryStreet')?.errors?.required">{{ labels.secondaryStreet.required }}</span>
+            <span *ngIf="form.get('secondaryStreet')?.errors?.pattern">{{ labels.secondaryStreet.pattern }}</span>
+
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="reference" class="form-label required">{{ labels.geographicReference.label }}</label>
+          <input id="reference" formControlName="reference" type="text" class="form-control"
+                 [ngClass]="{'is-invalid': form.get('reference')?.invalid && form.get('reference')?.touched}"/>
+          <div *ngIf="form.get('reference')?.invalid && form.get('reference')?.touched" class="text-danger">
+            <span *ngIf="form.get('reference')?.errors?.maxlength">{{ labels.geographicReference.maxlength }}</span>
+            <span *ngIf="form.get('reference')?.errors?.required">{{ labels.geographicReference.required }}</span>
+            <span *ngIf="form.get('reference')?.errors?.pattern">{{ labels.geographicReference.pattern }}</span>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold">CONFIRMA TUS DATOS</h5>
+    </div>
+
+    <div class="card-body row">
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="email" class="form-label required">{{ labels.email.label }} </label>
+          <div class="input-group">
+            <div class="input-group-prepend"
+                 data-bs-toggle="tooltip"
+                 data-bs-trigger="hover"
+                 data-bs-dismiss-="click"
+                 [title]="labels.mailHelpText"
+            >
+              <span class="input-group-text">
+                <span
+                  [inlineSVG]="'assets/media/icons/duotune/general/gen044.svg'"
+                  class="svg-icon svg-icon-1"
+                ></span>
+              </span>
+            </div>
+            <input id="email" formControlName="email" type="email" class="form-control"
+                   [ngClass]="{'is-invalid': form.get('email')?.invalid && form.get('email')?.touched}"/>
+          </div>
+          <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched" class="text-danger">
+            <span *ngIf="form.get('email')?.errors?.maxlength">{{ labels.email.maxlength }}</span>
+            <span *ngIf="form.get('email')?.errors?.email">{{ labels.email.pattern }}</span>
+            <span *ngIf="form.get('email')?.errors?.required">{{ labels.email.required }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="homePhone" class="form-label">{{ labels.homePhone.label }} </label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text" [title]="labels.defaultCountryPhoneCode">
+                <span
+                  [inlineSVG]="'assets/media/flags/ecuador.svg'"
+                  class="svg-icon svg-icon-1"
+                ></span>
+              </span>
+            </div>
+            <input id="homePhone" formControlName="homePhone" type="text" class="form-control"
+                   [ngClass]="{'is-invalid': form.get('homePhone')?.invalid && form.get('homePhone')?.touched}"/>
+          </div>
+          <div *ngIf="form.get('homePhone')?.invalid && form.get('homePhone')?.touched" class="text-danger d-flex flex-wrap">
+            <span class="w-100" *ngIf="form.get('homePhone')?.errors?.maxlength">{{ labels.homePhone.maxlength }}</span>
+            <span class="w-100" *ngIf="form.get('homePhone')?.errors?.minlength">{{ labels.homePhone.minlength }}</span>
+            <span class="w-100" *ngIf="form.get('homePhone')?.errors?.pattern">{{ labels.homePhone.pattern }}</span>
+            <span class="w-100" *ngIf="form.get('homePhone')?.errors?.required">{{ labels.homePhone.required }}</span>
+            <span class="w-100" *ngIf="form.get('homePhone')?.errors?.consecutiveSameNumbers">{{ labels.homePhone.noConsecutiveSameNumbers }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="cellPhone" class="form-label required">{{ labels.cellPhone.label }}</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text" [title]="labels.defaultCountryPhoneCode">
+                <span
+                  [inlineSVG]="'assets/media/flags/ecuador.svg'"
+                  class="svg-icon svg-icon-1"
+                ></span>
+              </span>
+            </div>
+            <input id="cellPhone" formControlName="cellPhone" type="text" class="form-control"
+                   [ngClass]="{'is-invalid': form.get('cellPhone')?.invalid && form.get('cellPhone')?.touched}"/>
+          </div>
+          <div *ngIf="form.get('cellPhone')?.invalid && form.get('cellPhone')?.touched" class="text-danger d-flex flex-wrap">
+            <span class="w-100" *ngIf="form.get('cellPhone')?.errors?.maxlength">{{ labels.cellPhone.maxlength }}</span>
+            <span class="w-100" *ngIf="form.get('cellPhone')?.errors?.minlength">{{ labels.cellPhone.minlength }}</span>
+            <span class="w-100" *ngIf="form.get('cellPhone')?.errors?.pattern">{{ labels.cellPhone.pattern }}</span>
+            <span class="w-100" *ngIf="form.get('cellPhone')?.errors?.required">{{ labels.cellPhone.required }}</span>
+            <span class="w-100" *ngIf="form.get('cellPhone')?.errors?.consecutiveSameNumbers">{{ labels.cellPhone.noConsecutiveSameNumbers }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

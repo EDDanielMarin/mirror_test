@@ -1,0 +1,23 @@
+:host {
+  width: 100%;
+  .position-relative i{
+    position: absolute; 
+    right: 40px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    cursor: pointer;
+  }
+  .text-justify {
+    text-align: justify !important;
+  }
+  @media (min-width: 992px) {
+    .login-form {
+      width: 100%;
+      max-width: 650px;
+
+      .mat-form-field {
+        width: 100%;
+      }
+    }
+  }
+}

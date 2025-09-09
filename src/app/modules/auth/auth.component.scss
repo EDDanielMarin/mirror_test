@@ -1,0 +1,46 @@
+.auth-content {
+  height: auto;
+  width: 90% !important;
+}
+
+@media (min-width: 768px) {
+  .auth-content {
+    width: 750px !important;
+    min-height: 300px;
+  }
+}
+
+.form-top-padding {
+  padding-top: 180px;
+
+  // Tablet
+  @media (min-width: 600px) {
+    padding-top: 120px;
+  }
+
+  // Desktop mediano
+  @media (min-width: 1024px) {
+    padding-top: 100px;
+  }
+
+  // Desktop grande
+  @media (min-width: 1440px) {
+    padding-top: 80px;
+  }
+}
+
+.card-body {
+  img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+.header-logo {
+  @media (max-width: 1023px) {
+    display: none!important;
+  }
+}

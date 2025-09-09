@@ -1,0 +1,323 @@
+<div id="contract" style="display: none">
+  <header class="header-print"
+          style="display: flex; justify-content: space-between; align-items: center; margin-top: 0">
+    <div style="flex-shrink: 0;">
+      <img [src]="src1" alt="Logo Start" width="150">
+    </div>
+    <div style="flex-shrink: 0;">
+      <img [src]="src2" alt="Logo End" width="150">
+    </div>
+  </header>
+  <div *ngIf="inscription" class="content-print">
+    <h3 style="text-align:center;">CONTRATO DE FINANCIAMIENTO</h3>
+    <h4 style="text-align:center;">PROGRAMA DE BECAS PARA EDUCACIÓN CONTINUA "BECAUSE HE IS NICE”</h4>
+
+    <p>
+      Comparecen a la celebración del presente contrato, por una parte, la Secretaría de Educación Superior, Ciencia,
+      Tecnología e Innovación, legalmente representada por <strong>{{ inscription.zonalCoordinationOwner }}</strong>, en
+      su calidad de Coordinador(a) <strong>{{ inscription.zonalCoordinationNumber }}</strong> de la Secretaría de
+      Educación Superior, Ciencia, Tecnología e Innovación, en adelante denominada "Senescyt”, conforme la acción de
+      personal que se agrega como habilitante; y, por otra parte,
+      <strong>{{ inscription.scholarName }}</strong>, con cédula de identidad nro.
+      <strong>{{ inscription.scholarIdentification }}</strong>, por sus propios y personales derechos, en adelante
+      denominada "la persona becaria”.
+    </p>
+
+    <p>
+      Las partes, libre y voluntariamente por así convenir a sus legítimos intereses, suscriben el presente contrato al
+      tenor de las siguientes cláusulas:
+    </p>
+
+    <h5>CLÁUSULA PRIMERA – ANTECEDENTES:</h5>
+    <ol>
+      <li>El artículo 26 de la Constitución de la República del Ecuador - CRE establece que: "La educación es un derecho
+        de las personas a lo largo de su vida y un deber ineludible e inexcusable del Estado. Constituye un área
+        prioritaria de la política pública y de la inversión estatal, garantía de la igualdad e inclusión social y
+        condición indispensable para el buen vivir. Las personas, las familias y la sociedad tienen el derecho y la
+        responsabilidad de participar en el proceso educativo”
+      </li>
+      <li>
+        El artículo 226 ibídem dispone que: “Las instituciones del Estado, sus organismos, dependencias, las servidoras
+        o servidores públicos y las personas que actúen en virtud de una potestad estatal ejercerán solamente las
+        competencias y facultades que les sean atribuidas en la Constitución y la ley(…)”
+      </li>
+      <li> El quinto inciso del artículo 329 de la CRE determina: "El Estado impulsará la formación y capacitación para
+        mejorar el acceso y calidad del empleo y las iniciativas de trabajo autónomo […]”.
+      </li>
+      <li>El artículo 5 literal i) de la Ley Orgánica de Educación Superior - LOES manifiesta que: "Son derechos de las
+        y los estudiantes obtener de acuerdo con sus méritos académicos becas, créditos y otras formas de apoyo
+        económico que le garantice igualdad de oportunidades en el proceso de formación de educación superior”.
+      </li>
+      <li>Así también, la Ley Orgánica de Educación Superior, en el artículo 183, literales b) y f) establece como
+        funciones de la Secretaría de Educación Superior, Ciencia, Tecnología e Innovación: "b) Ejercer la rectoría de
+        las políticas públicas en el ámbito de su competencia” y "f) Diseñar, administrar e instrumentar la política de
+        becas del gobierno para la educación superior ecuatoriana”
+      </li>
+      <li>El artículo 30 del Código Orgánico de la Economía Social de los Conocimientos, Creatividad e Innovación,
+        define a una beca como: "(…) la subvención total o parcial otorgada por las instituciones de educación superior,
+        la Secretaría de Educación Superior, Ciencia, Tecnología e Innovación, la entidad operadora de becas y ayudas
+        económicas, organismos extranjeros o entidades creadas o facultadas para dicho fin, a personas naturales para
+        que realicen estudios de educación superior, actividades académicas en instituciones de educación superior,
+        movilidad académica, capacitación, formación incluida la dual, perfeccionamiento, entrenamiento o cualificación
+        profesional, investigación, difusión y las demás que defina la Secretaría de Educación Superior, Ciencia,
+        Tecnología e Innovación
+      </li>
+      <li>El artículo 115 del Código Orgánico de Planificación y Finanzas Públicas determina que: "Ninguna entidad u
+        organismo público podrán contraer compromisos, celebrar contratos, ni autorizar o contraer obligaciones, sin la
+        emisión de la respectiva certificación presupuestaria”.
+      </li>
+      <li>El artículo 1 del Reglamento del artículo 104 del Código Orgánico de Planificación y Finanzas Públicas,
+        publicado en el registro oficial suplemento nro. 329, de 26 de noviembre de 2010, establece que: "(…) los
+        ministerios, secretarías nacionales y demás instituciones del sector público podrán realizar transferencias
+        directas de recursos públicos a favor de personas naturales o jurídicas de derecho privado, exclusivamente para
+        la ejecución de programas o proyectos de inversión en beneficio directo de la colectividad”.
+      </li>
+      <li>Mediante acuerdo nro. SENESCYT-2020-064, de fecha 12 de agosto de 2020, el Secretario de Educación Superior,
+        Ciencia, Tecnología e Innovación expidió el Estatuto Orgánico de Gestión Organizacional por Procesos de la
+        Senescyt, por el cual se dispone en su artículo 10.1.2.1.5 como atribuciones de la Subsecretaría de
+        Fortalecimiento del Talento Humano las de: "b) Coordinar la implementación y ejecución de las políticas y
+        estrategias en el ámbito de su competencia; (…) g) Articular y supervisar la gestión de administración de becas
+        y ayudas económicas”. Así mismo, establece en su artículo 10.2.1.1 literal h) como atribución de las
+        coordinaciones zonales la de: "suscribir instrumentos contractuales para el financiamiento de becas y ayudas
+        económicas en el territorio de su competencia”.
+      </li>
+      <li>Mediante resolución nro. 003-2024-CNP de 16 de febrero de 2024, el Consejo Nacional de Planificación conoció y
+        aprobó el Plan Nacional de Desarrollo 2024-2025, mismo que en su artículo 3 resolvió: "Disponer a la Secretaría
+        Nacional de Planificación que, de conformidad al Código Orgánico de Planificación y Finanzas Públicas y su
+        Reglamento, emita las directrices y/o instrumentos necesarios con el fin de que la gestión pública, sus planes
+        y/o proyectos a nivel nacional y territorial, estén alineados con el Plan Nacional de Desarrollo 2024 -2025 y su
+        Estrategia Nacional”.
+      </li>
+      <li>En este contexto, como línea general en el ámbito de educación superior el Plan de Desarrollo para el Nuevo
+        Ecuador y la Estrategia Territorial Nacional 2024 - 2025, establece como objetivo: "2. Impulsar las capacidades
+        de la ciudadanía con educación equitativa e inclusiva de calidad y promoviendo espacios de intercambio cultural
+        / Políticas y estratégicas: (…) Política 2.3. Fortalecer el sistema de educación superior a través del
+        mejoramiento del acceso, permanencia y titularización con criterios de democracia, calidad y meritocracia /
+        Estrategias: (…) c) Fortalecer el proceso y la política de becas, créditos educativos y ayudas económicas, que
+        permita a los estudiantes ingresar a la educación superior, priorizando los grupos históricamente excluidos”.
+      </li>
+      <li>Mediante acuerdo nro. SENESCYT-2021-048, de fecha 5 de octubre de 2021, la máxima autoridad de la Senescyt
+        expidió el Reglamento Codificado de Becas y Ayudas Económicas, que tiene por objeto desarrollar el marco
+        normativo para el fortalecimiento del talento humano a través del otorgamiento de becas y ayudas económicas por
+        parte de la Secretaría de Educación Superior, Ciencia, Tecnología e Innovación, sus entidades adscritas, la
+        cooperación internacional e interinstitucional.
+      </li>
+      <li>El artículo 13 del Reglamento establece como atribución del Comité de Becas y Ayudas Económicas la de:
+        "aprobar las bases de los programas de becas y ayudas económicas y sus reformas”.
+      </li>
+      <li>
+        Mediante acuerdo nro. SENESCYT-SENESCYT-2025-0025-AC, de fecha 5 de abril de 2025, la máxima autoridad de la
+        Senescyt expidió el Reglamento de Becas y Ayudas Económicas para Educación Continua, que tiene por objeto
+        desarrollar el marco desarrollar el marco normativo para el fortalecimiento del talento humano a través del
+        otorgamiento de becas y ayudas económicas para llevar a cabo programas para educación continua financiados con
+        recursos públicos o mixtos, de conformidad a las competencias de la Secretaría de Educación Superior, Ciencia,
+        Tecnología e Innovación - SENESCYT.
+      </li>
+      <li>El artículo 7 del Reglamento ibídem establece como atribución de la Subsecretaría de Fortalecimiento del
+        Talento Humano la de: "6. Adjudicar los programas de becas y ayudas económicas para educación continua
+        financiadas con recursos públicos o mixtos y disponer su notificación”.
+      </li>
+      <li>El artículo 10 del Reglamento ibídem establece como atribución de las coordinaciones zonales la de: "1.
+        Elaborar y suscribir los contratos de becas y ayudas económicas ejecutadas por la gestión desconcentrada” y la
+        disposición general segunda establece que: "Los contratos de financiamiento de becas y ayudas económicas para
+        educación continua que se suscriban a partir de la entrada en vigencia del presente Reglamento se sujetarán al
+        mismo”.
+      </li>
+      <li>El programa de becas para educación continua "Because he is nice ” se respalda económicamente en las
+        siguientes certificaciones presupuestarias emitidas por la {{ inscription.coordinationZonal }}:
+        <br><span><i>{{ inscription.budgetCode1 }}</i> de <i>{{ inscription.budgetDate1 }}</i> por un valor de
+          <i>{{ inscription.budgetAmountLetters1 }}</i> de los Estados Unidos de América con
+          <i>{{ inscription.budgetAmountCents1 }}</i> (USD <i>{{ inscription.budgetAmount1 | currency }}</i>).
+        </span><br>
+        <span><i>{{ inscription.budgetCode2 }}</i> de <i>{{ inscription.budgetDate2 }}</i> por un valor de
+          <i>{{ inscription.budgetAmountLetters2 }}</i> de los Estados Unidos de América con
+          <i>{{ inscription.budgetAmountCents2 }}</i> (USD <i>{{ inscription.budgetAmount2 | currency }}</i>).</span>
+      </li>
+      <li>Mediante acta nro. CBAE-07-2025 de fecha 08 de abril de 2025, el Comité de Becas y Ayudas Económicas de la
+        Senescyt aprobó las bases del programa de becas para educación continua "Because he is nice”.
+      </li>
+      <li>Los literales F, G y H e las bases del programa de becas, que hacen referencia a la elaboración del contrato
+        de financiamiento, suscripción del mismo y su procedimiento, establecen los requisitos y plazo que la persona
+        adjudicataria debió cumplir para la firma del presente contrato de financiamiento de beca.
+      </li>
+      <li>
+        En aplicación de la Resolución Nro. SENESCYT-SGESCTI-SFTH-2025-001-RBAEC del Subsecretario de Fortalecimiento
+        del Talento Humano, de fecha 08 de abril de 2025, en la plataforma educontinua.senescyt.gob.ec consta el
+        registro nro. <i>{{ inscription.documentNumber }}</i>, de fecha
+        <i>{{ inscription.documentDate | date: formatOfDate }}</i> para la adjudicación de una beca dentro del programa
+        de becas para
+        educación continua <i>“Because he is nice”</i> a favor de la persona becaria, por cuanto cumplió con los
+        requisitos
+        establecidos en las bases del programa.
+      </li>
+      <li>Mediante acción de personal nro. <i>{{ inscription.numberActionPersonal }}</i> de fecha
+        <i>{{ inscription.dateActionPersonal }}</i>, se nombró a <i>{{ inscription.zonalCoordinationOwner }}</i> como
+        titular de la Coordinación <i>{{ inscription.zonalCoordinationNumber }}</i> de Educación Superior,
+        Ciencia, Tecnología e Innovación.
+      </li>
+    </ol>
+
+    <h5>CLÁUSULA SEGUNDA – OBJETO, LUGAR, FINANCIAMIENTO Y PLAZO:</h5>
+    <ol>
+      <li>El presente contrato administrativo tiene por objeto estipular las condiciones, derechos y obligaciones para
+        el financiamiento de una beca a la persona becaria, dentro del marco del programa de becas para educación
+        continua "Because he is nice”.
+      </li>
+      <li>La persona becaria realizará un curso de inglés de nivel "A1” con el cooperante
+        <i>{{ inscription.nameBidder }}</i>, en modalidad virtual.
+      </li>
+      <li>La Senescyt cubrirá a la persona becaria el valor correspondiente al curso y/o un certificado de inglés de
+        nivel "A1”,
+        por un monto de veinte dólares de los Estados Unidos de América con 00/100 (USD 20,00) a realizarse durante el
+        2025, conforme a la descripción y documento de respaldo establecidos en el literal C Financiamiento y rubro de
+        cobertura de las bases del programa.
+      </li>
+      <li>La persona becaria autoriza a que la Senescyt transfiera el monto total de financiamiento de la beca otorgado
+        en un sólo desembolso, directamente a la cuenta de la entidad cooperante, conforme lo establecido en el convenio
+        de cooperación interinstitucional suscrito para el otorgamiento de becas dentro del presente programa.
+      </li>
+      <li>El presente contrato rige a partir de la suscripción de mismo, sin perjuicio de la fecha de adjudicación de la
+        beca, y estará vigente hasta su finiquito.
+      </li>
+    </ol>
+    <h5>CLÁUSULA TERCERA – OBLIGACIONES DE LAS PARTES:</h5>
+    <p>La Senescyt se obliga a realizar el desembolso de la beca, conforme a la cláusula segunda estipulada en este
+      contrato y a realizar el seguimiento y control para el cumplimiento de las obligaciones, condiciones y cláusulas
+      contractuales estipuladas en el presente contrato.</p>
+    <p>La persona becaria se obliga a:</p>
+    <ol>
+      <li>Cumplir con el objeto para el cual se le otorgó la beca.</li>
+      <li>Cumplir con el 100% de las actividades de aprendizaje planificadas para el Nivel A1 y/o aprobar el programa de
+        educación continua para el aprendizaje del idioma inglés.
+      </li>
+      <li>Cumplir con las normas, reglamentos y obligaciones académicas establecidas por la institución en la que se
+        encuentre desarrollando el programa de educación continua.
+      </li>
+      <li>Consignar información legítima, válida, veraz y legible para el proceso de seguimiento de la beca hasta la
+        resolución de finiquito.
+      </li>
+      <li>Dirigir a la Coordinación Zonal de la Secretaría de Educación Superior, Ciencia, Tecnología e Innovación en la
+        que suscribe el contrato, de forma oportuna, las solicitudes que impliquen modificaciones a las condiciones
+        contractuales.
+      </li>
+    </ol>
+
+    <h5>CLÁUSULA CUARTA.- TERMINACIÓN DEL CONTRATO DE FINANCIAMIENTO, SANCIONES POR INCUMPLIMIENTO DE OBLIGACIONES DE LA
+      PERSONA BECARIA, RESTITUCIÓN DE VALORES Y RESOLUCIÓN DE CONTROVERSIAS:</h5>
+    <p>El presente contrato podrá terminar por cualquiera de las siguientes causales:</p>
+    <ul style="list-style-type: lower-alpha;">
+      <li>Por el total cumplimiento de las obligaciones de las partes. Para lo cual se deberá emitir la resolución de
+        finiquito correspondiente;
+      </li>
+      <li>Por fallecimiento de la persona becaria, de conformidad con el artículo 44 del Reglamento de becas y ayudas
+        económicas para educación continua;
+      </li>
+      <li>Por mutuo acuerdo de las partes, de conformidad con el artículo 45 del Reglamento de becas y ayudas económicas
+        para educación continua; o,
+      </li>
+      <li>Por terminación unilateral por incumplimiento de cualquiera de las obligaciones estipuladas en el presente
+        contrato, en las bases del programa de becas para educación continua "Because he is nice” y en el Reglamento de
+        becas y ayudas económicas para educación continua.
+      </li>
+    </ul>
+    <p>Por el incumplimiento de las obligaciones del contrato de beca, se procederá con la terminación unilateral del
+      contrato de beca de conformidad al artículo 46 del Reglamento de becas y ayudas económicas para educación
+      continua.</p>
+    <p>En caso de restitución de valores por terminación unilateral del presente contrato, se observarán las
+      disposiciones contenidas en los artículos 46 y 47 de dicho Reglamento, según corresponda respecto a los valores
+      ejecutados a favor de la persona becaria.</p>
+    <p>Si se suscitaren divergencias o controversias relacionadas con el alcance, la interpretación o la aplicación de
+      las estipulaciones del presente contrato, las partes contratantes, de buena fe, tratarán de resolverlas
+      amigablemente. Lo mismo harán durante el ejercicio de la potestad coactiva.</p>
+    <p>Si las partes no alcanzaran un acuerdo amistoso, las controversias, discrepancias e incumplimientos que persistan
+      se someterán a mediación en el Centro de Mediación de la Procuraduría General del Estado, con sede en la ciudad de
+      Quito, conforme a lo establecido en la Ley de Arbitraje y Mediación.</p>
+    <p>De no llegarse a un acuerdo, la controversia se someterá al procedimiento contencioso administrativo establecido
+      en el Código Orgánico General de Procesos, siendo competente para conocerla y resolverla el Tribunal Distrital de
+      lo Contencioso Administrativo que ejerce jurisdicción en el domicilio de la Senescyt.</p>
+
+    <h5>CLÁUSULA QUINTA. - MODIFICACIONES Y AMPLIACIÓN:</h5>
+    <p>El presente contrato de financiamiento de beca podrá ser modificado o ampliado por acuerdo de las partes, siempre
+      que la coordinación zonal de la Senescyt lo justifique, de acuerdo con sus funciones y responsabilidades.</p>
+    <p>Los errores puramente materiales o de hecho de la información estipulada en el presente contrato, que puedan ser
+      de copia, transcripción, referencia, cálculo numérico, equivocaciones elementales de nombres o fechas, serán
+      rectificados unilateralmente por la coordinación zonal de la Senescyt mediante una resolución administrativa
+      motivada en la concurrencia de razones que salvaguarden y precautelen el interés público, sin que ello afecte las
+      condiciones esenciales del contrato e implique suscribir un contrato modificatorio.</p>
+    <p>Todo lo no contemplado en el presente contrato, se regirá conforme a lo establecido en el Reglamento de becas y
+      ayudas económicas para educación continua, bases del programa de becas para educación continua "Because he is
+      nice”, resoluciones del Comité de Becas y Ayudas Económicas,
+      resoluciones administrativas de las subsecretarías técnicas de esta Secretaría de Estado en el ámbito de sus
+      atribuciones y la demás normativa conexa aplicable.</p>
+    <h5>CLÁUSULA SEXTA – JURISDICCIÓN Y COMPETENCIA:</h5>
+    <p>Para la solución de controversias derivadas del presente contrato, las partes se someten a la jurisdicción de los
+      jueces competentes de la ciudad de Quito, Distrito Metropolitano.</p>
+
+    <h5>CLÁUSULA SÉPTIMA. – COMUNICACIONES Y NOTIFICACIONES:</h5>
+    <p>La persona becaria declara que, en aplicación de la Resolución Nro. SENESCYT-SGESCTI-SFTH-2025-001-RBAEC fue
+      notificada de su adjudicación a través de la plataforma educontinua.senescyt.gob.ec, correspondiente al registro
+      nro. {{ inscription.documentNumber }}, de fecha {{ inscription.documentDate | date : formatOfDate }}.</p>
+    <p>Las comunicaciones y notificaciones serán recibidas en el domicilio digital que las partes hayan designado en el
+      sistema operativo, a través de las siguientes direcciones de correo electrónico:</p>
+    <p><strong>LA PERSONA BECARIA:</strong></p>
+    <p>
+      LA PERSONA BECARIA: <strong>{{ inscription.scholarName }}</strong><br>
+      Correo electrónico: <strong>{{ inscription.scholarEmail }}</strong><br>
+      Dirección: <strong>{{ inscription.scholarAddress }}</strong><br>
+      Teléfono: <strong>{{ inscription.scholarCellphone }}</strong><br>
+      Ciudad: <strong>{{ inscription.scholarCity }}</strong>
+    </p>
+
+    <p><strong>La SECRETARÍA DE EDUCACIÓN SUPERIOR, CIENCIA, TECNOLOGÍA E INNOVACIÓN:</strong></p>
+    <p>
+      Correo electrónico: <strong>educontinua&#64;senescyt.gob.ec</strong><br>
+      Dirección: <strong>{{ inscription.addressZonalCoordination }}</strong><br>
+      Teléfono: <strong>{{ inscription.zonalCoordinationPhone }}</strong><br>
+      Ciudad: <strong>{{ inscription.zonalCoordinationCity }}</strong><br>
+      Página web: <strong>www.educacionsuperior.gob.ec</strong><br>
+    </p>
+
+    <h5>CLÁUSULA OCTAVA. - DOCUMENTOS HABILITANTES:</h5>
+    <p>Forman parte del presente contrato, en calidad de habilitantes, los siguientes documentos:</p>
+    <ul style="list-style-type: lower-alpha;">
+      <li> Los documentos que acreditan la identidad de la <i>“Senescyt”</i>, así como la calidad y capacidad de los comparecientes.</li>
+      <li>Certificación presupuestaria de la Senescyt, con la que se certifica la existencia de fondos
+        y partida presupuestaria para el cumplimiento de las obligaciones derivadas del presente contrato.
+      </li>
+    </ul>
+    <p>La coordinación zonal de la Senescyt garantizará la disponibilidad de consulta de los documentos suscritos con
+      firma electrónica, a fin de conservar su integridad, inalterabilidad y validez, sin perjuicio a que estos consten
+      en los expedientes físicos de las personas becarias.</p>
+
+    <h5>CLÁUSULA NOVENA.- AUTORIZACIÓN, RATIFICACIÓN Y ACEPTACIÓN:</h5>
+    <p>La persona becaria autoriza a la Senescyt solicitar al/a la <i>{{ inscription.nameBidder }}</i>, cualquier tipo
+      de información y
+      documentación referente al curso de inglés, con la finalidad de facilitar el seguimiento y control
+      correspondiente, de conformidad a las cláusulas establecidas en el presente contrato.</p>
+    <p>Las partes libre y voluntariamente, declaran que conocen y aceptan el texto íntegro del presente contrato y se
+      someten a sus estipulaciones; por lo cual, en prueba de su aceptación y a los términos de este instrumento, lo
+      suscriben en tres ejemplares de igual contenido; que gozan del mismo valor y efectos jurídicos.</p>
+    <p>Dado en {{ inscription.zonalCoordinationCity }}, a los {{ inscription.dayLetters }}
+      días del mes de {{ inscription.monthLetters }} de 2025</p>
+    <p><strong>LA SENESCYT:</strong></p>
+    <p>{{ inscription.zonalCoordinationOwner }}</p>
+    <p>Coordinador(a) {{ inscription.zonalCoordinationNumber }} de Educación Superior, Ciencia, Tecnología e
+      Innovación</p>
+    <p>RUC: {{ inscription.zonalCoordinationRuc }}</p>
+    <p style="padding-top: 2rem"><strong>LA PERSONA BECARIA:</strong></p>
+    <p>{{ inscription.scholarName }}</p>
+    <p>{{ inscription.scholarIdentificationType }}: {{ inscription.scholarIdentification }}</p>
+  </div>
+  <footer class="footer-print"
+          style="position: relative; margin-top: 250px; width: 100%; display: flex; justify-content: space-between;">
+    <div style="flex: 1;">
+      <p style="margin: 0;">
+        <i>{{ inscription?.identificationPrinter || user.identification }}</i>
+      </p>
+    </div>
+    <div style="flex-shrink: 0; margin-left: 20px;">
+      <img [src]="src3" alt="El Nuevo Ecuador" width="150">
+    </div>
+  </footer>
+
+</div>
